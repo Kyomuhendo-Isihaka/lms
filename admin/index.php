@@ -73,11 +73,23 @@ ob_start();
                 </li>
             <?php } ?>
 
-            <li class=" <?php if ('borrowers' == $id) {
-                echo "active";
-            } ?>">
-                <a href="index.php?id=borrowers" class="nav-link">Borrowers</a>
-            </li>
+            <?php if ($role == 'employee') { ?>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle <?php if ('add_borrower' == $id || 'Borrowers' == $id) {
+                        echo "active";
+                    } ?> " href="#" id="accountantDropdown" role="button" data-toggle="dropdown" aria-haspopup="true"
+                        aria-expanded="false">
+                        Borrowers
+                    </a>
+                    <div class="dropdown-menu" aria-labelledby="accountantDropdown">
+                        <a class="dropdown-item" href="register.php">Add Borrower</a>
+                        <a class="dropdown-item" href="index.php?id=borrowers">All Borrowers</a>
+
+                    </div>
+                </li>
+            <?php } ?>
+
+           
 
             <li class="nav-item dropdown">
                 <a class="nav-link dropdown-toggle <?php if ('add_loanType' == $id || 'all_loanType' == $id) {

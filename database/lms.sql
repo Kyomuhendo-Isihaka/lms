@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.0
 -- https://www.phpmyadmin.net/
 --
--- Host: localhost
--- Generation Time: Nov 06, 2023 at 03:07 PM
--- Server version: 10.4.28-MariaDB
--- PHP Version: 8.2.4
+-- Host: 127.0.0.1
+-- Generation Time: Apr 18, 2024 at 08:43 PM
+-- Server version: 10.4.24-MariaDB
+-- PHP Version: 8.1.6
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -35,7 +35,7 @@ CREATE TABLE `accountant` (
   `email` varchar(100) NOT NULL,
   `password` varchar(100) NOT NULL,
   `role` text NOT NULL DEFAULT 'accountant'
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `accountant`
@@ -58,7 +58,7 @@ CREATE TABLE `employee` (
   `email` varchar(255) NOT NULL,
   `role` text NOT NULL DEFAULT 'employee',
   `password` varchar(100) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `employee`
@@ -88,7 +88,7 @@ CREATE TABLE `loan` (
   `paid_amount` int(11) NOT NULL,
   `bank_statment` varchar(255) NOT NULL,
   `status` text NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `loan`
@@ -97,7 +97,7 @@ CREATE TABLE `loan` (
 INSERT INTO `loan` (`id`, `user_id`, `loan_typeId`, `applicant_fname`, `applicant_lname`, `applicant_nin`, `applicant_phone`, `applicant_email`, `loan_amount`, `loan_period`, `intrest_amout`, `paid_amount`, `bank_statment`, `status`) VALUES
 (10, 8, 2, 'Emma', 'Emma', 'i8383893982388', '+256778237748', 'emma@gmail.com', 1000000, '6', 25000, 1025000, 'Budget.docx', '-1'),
 (13, 8, 1, 'Emma', 'Emma', '1222324445', '+256778237748', 'emma@gmail.com', 90000, '6', 2250, 92250, 'dmsReport.docx', '-1'),
-(14, 8, 5, 'victoria', 'Muwanguzi', 'i8383893982388', '+256778237748', 'victoriamuwanguzi19@gmail', 1000000, '12', 50000, 20000, 'PDF Scan 08-10-2023 13.19.pdf', '1');
+(15, 8, 1, 'isihaka', 'Kyomuhendo', 'i8383893982388', '0778237748', 'emma@gmail.com', 100000, '6', 2500, 0, 'CV.pdf', '0');
 
 -- --------------------------------------------------------
 
@@ -111,7 +111,7 @@ CREATE TABLE `loan_type` (
   `loan_description` text NOT NULL,
   `interest_rate` float NOT NULL,
   `max_loan_amount` int(11) NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `loan_type`
@@ -134,7 +134,7 @@ CREATE TABLE `payment` (
   `user_id` text NOT NULL,
   `payment_amount` float NOT NULL,
   `payment_date` date NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `payment`
@@ -171,7 +171,7 @@ CREATE TABLE `user` (
   `password` varchar(255) NOT NULL,
   `status` text NOT NULL,
   `date_registered` date NOT NULL DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Dumping data for table `user`
@@ -240,7 +240,7 @@ ALTER TABLE `employee`
 -- AUTO_INCREMENT for table `loan`
 --
 ALTER TABLE `loan`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `loan_type`
@@ -258,7 +258,7 @@ ALTER TABLE `payment`
 -- AUTO_INCREMENT for table `user`
 --
 ALTER TABLE `user`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

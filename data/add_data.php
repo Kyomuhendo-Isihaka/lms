@@ -2,48 +2,7 @@
 include("../include/db_con.php");
 include("get_data.php");
 
-//regestering user 
-if (isset($_POST['register'])) {
-    $fname = $_POST['fname'];
-    $lname = $_POST['lname'];
-    $dob = $_POST['dob'];
-    $gender = $_POST['gender'];
-    $fnumber = $_POST['fnumber'];
-    $rank = $_POST['rank'];
-    $nin = $_POST['nin'];
-    $phone = $_POST['phone'];
-    $email = $_POST['email'];
-    $address = $_POST['address'];
-    $user_info = $_POST['user_info'];
-    $pass = $_POST['pass'];
-    $cf_pass = $_POST['cf_pass'];
 
-    if ($fname && $lname && $dob && $gender && $fnumber && $rank && $nin && $phone && $email && $address && $user_info && $pass && $cf_pass) {
-        if ($pass == $cf_pass) {
-
-            $h_pass = password_hash($pass, PASSWORD_BCRYPT);
-
-            $query = "INSERT INTO user( firstname, lastname, gender, date_of_birth, force_number, rank, nin_num, phone, email, address, user_info, password, status) VALUES('$fname', '$lname', '$gender', '$dob', '$fnumber', '$rank', '$nin', '$phone', '$email', '$address', '$user_info', '$h_pass', '0')";
-            $stmt = $conn->query($query);
-            if ($stmt == true) {
-                $sm = "Registered successfully";
-                header("location: ../login.php?success=$sm");
-            } else {
-                $err = "Registration Failed try again!";
-                header("location: ../register.php?error=$err");
-            }
-        } else {
-            $err = "Password don't match try again!";
-            header("location: ../register.php?error=$err");
-        }
-    } else {
-        $err = "Something went wrong";
-        header("location: ../register.php?error=$err");
-        exit;
-    }
-
-
-}
 
 //loan_apply
 

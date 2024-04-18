@@ -18,7 +18,7 @@
         <div class="text-center">
       
             <a href="login.php" class="btn bg_cream text_maroon w-25">Login</a>
-            <a href="register.php" class="btn bg_maroon text_cream w-25">Register</a>
+           
 
       
         </div>

@@ -295,7 +295,7 @@ ob_start();
 
 
             <!-- --------------------------------------payments-------------------------------------- -->
-            <?php if ('payments' == $id) {+
+            <?php if ('payments' == $id) {
                 $loans = getAllLoans($conn);
 
                 ?>
